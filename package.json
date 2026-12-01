@@ -11,7 +11,8 @@
     "scripts": {
         "clear": "rm -rf dist/",
         "clear:all": "rm -rf node_modules && npm run clear",
-        "build": "babel src --out-dir dist"
+        "build": "babel src --out-dir dist",
+        "prepack": "npm run build"
     },
     "dependencies": {
         "bounty": "^1.2.2"
