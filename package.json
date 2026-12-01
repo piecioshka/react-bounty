@@ -11,28 +11,33 @@
     "scripts": {
         "clear": "rm -rf dist/",
         "clear:all": "rm -rf node_modules && npm run clear",
-        "build": "babel src --out-dir dist",
+        "build": "tsup",
+        "typecheck": "tsc -p .",
+        "test": "vitest run",
         "prepack": "npm run build"
     },
     "dependencies": {
         "bounty": "^1.2.2"
     },
+    "peerDependencies": {
+        "react": ">=16.8"
+    },
     "devDependencies": {
-        "@babel/cli": "^7.8.4",
-        "@babel/core": "^7.9.0",
-        "@babel/plugin-proposal-class-properties": "^7.8.3",
-        "@babel/preset-env": "^7.9.0",
-        "@babel/preset-react": "^7.9.1",
-        "babel-plugin-transform-react-remove-prop-types": "^0.4.24"
+        "@testing-library/react": "^16.3.3",
+        "@types/react": "^19.3.3",
+        "jsdom": "^31.0.1",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "tsup": "^9.0.0",
+        "typescript": "^6.0.3",
+        "vitest": "^5.1.2"
     },
     "repository": {
         "type": "git",
         "url": "git+ssh://git@github.com/piecioshka/react-bounty.git"
     },
     "files": [
-        "src",
         "dist",
-        "package.json",
         "README.md",
         "LICENSE"
     ],
@@ -43,5 +48,21 @@
         "odometer",
         "animation"
     ],
-    "main": "./dist/index.js"
+    "main": "./dist/index.js",
+    "module": "./dist/index.mjs",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "import": {
+                "types": "./dist/index.d.mts",
+                "default": "./dist/index.mjs"
+            },
+            "require": {
+                "types": "./dist/index.d.ts",
+                "default": "./dist/index.js"
+            }
+        },
+        "./package.json": "./package.json"
+    },
+    "sideEffects": false
 }
